@@ -1,0 +1,126 @@
+[
+  {
+    "id": "a861d001",
+    "elType": "container",
+    "settings": [],
+    "elements": [
+      {
+        "id": "a861d002",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+          "title": "Angloscope – L’anglais en cartes et en jeux !",
+          "header_size": "h2",
+          "align": "center",
+          "_element_width": "inherit",
+          "_flex_align_self": "center"
+        },
+        "elements": []
+      }
+    ],
+    "isInner": false
+  },
+  {
+    "id": "a861d003",
+    "elType": "container",
+    "settings": {
+      "container_type": "grid",
+      "grid_columns_grid": {
+        "unit": "fr",
+        "size": 2
+      },
+      "grid_columns_grid_tablet": {
+        "unit": "fr",
+        "size": 2
+      },
+      "grid_columns_grid_mobile": {
+        "unit": "fr",
+        "size": 1
+      },
+      "grid_rows_grid": {
+        "unit": "fr",
+        "size": "1"
+      },
+      "grid_rows_grid_mobile": {
+        "unit": "fr",
+        "size": "1"
+      },
+      "content_width": "full",
+      "width": {
+        "unit": "%",
+        "size": 100
+      },
+      "flex_gap": {
+        "size": 28,
+        "unit": "px",
+        "column": "28",
+        "row": "24",
+        "isLinked": false
+      }
+    },
+    "elements": [
+      {
+        "id": "a861d004",
+        "elType": "widget",
+        "widgetType": "image",
+        "settings": {
+          "image": {
+            "url": "https://michawaro.github.io/michawaro/angloscope/miniature.webp",
+            "id": 0,
+            "alt": "Angloscope – l’anglais en cartes et en jeux, illustration aquarelle de Londres et cartes de vocabulaire",
+            "source": "library",
+            "size": ""
+          },
+          "image_size": "full",
+          "link_to": "custom",
+          "link": {
+            "url": "https://michawaro.github.io/michawaro/angloscope/",
+            "is_external": "on",
+            "nofollow": "",
+            "custom_attributes": ""
+          },
+          "align": "center",
+          "_flex_align_self": "center",
+          "width": {
+            "unit": "%",
+            "size": 100
+          },
+          "image_border_radius": {
+            "unit": "px",
+            "top": 12,
+            "right": 12,
+            "bottom": 12,
+            "left": 12,
+            "isLinked": true
+          }
+        },
+        "elements": []
+      },
+      {
+        "id": "a861d005",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+          "editor": "<p><strong>Angloscope</strong> est un logiciel gratuit pour consolider les <strong>bases de l’anglais en 3e</strong>. Ses <strong>80 cartes interactives</strong> proposent quatre parcours : mots fréquents, textes à trous, phrases à remettre en ordre et compréhension écrite. Les mots et les phrases peuvent être écoutés, les corrections sont expliquées et un bilan aide à repérer ses points forts et les notions à revoir.</p><p>Le jeu <strong>Le mot en double</strong> fait mémoriser le vocabulaire en défiant <strong>quatre robots</strong>, du niveau découverte au niveau expert, avec 10, 15 ou 20 cartes par joueur. Accessible sur <strong>ordinateur, tablette et téléphone</strong>, directement dans le navigateur. <strong>Clique sur la miniature pour jouer !</strong></p>",
+          "align": "center",
+          "_flex_align_self": "center",
+          "typography_typography": "custom",
+          "typography_font_size": {
+            "unit": "px",
+            "size": 18
+          },
+          "typography_font_size_mobile": {
+            "unit": "px",
+            "size": 17
+          },
+          "typography_line_height": {
+            "unit": "em",
+            "size": 1.55
+          }
+        },
+        "elements": []
+      }
+    ],
+    "isInner": false
+  }
+]
