@@ -164,7 +164,7 @@ body.reading-text .reading-label{flex-basis:100%}
 
 /* En portrait, titre pleine largeur puis logo et commandes sur une même ligne.
    Ce placement reste identique avec le texte agrandi et en plein écran. */
-@media screen and (max-width:760px) and (orientation:portrait){
+@media screen and (max-width:1400px) and (orientation:portrait){
 header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"title title" "brand tools";align-items:center;gap:12px 10px;padding:14px 12px}
 header .header-leading,body.reading-text header .header-leading{display:contents}
 header .header-title,body.reading-text header .header-title{grid-area:title;min-width:0;text-align:center}
@@ -182,6 +182,16 @@ header .header-tools .btn,body.reading-text header .header-tools .btn{width:100%
 body.reading-text header .header-tools .btn{min-height:44px}
 }
 
+/* En portrait large (y compris les navigateurs mobiles en vue ordinateur),
+   utiliser l'espace disponible à droite du titre plutôt qu'une rangée supplémentaire. */
+@media screen and (orientation:portrait) and (min-width:600px) and (max-width:1400px){
+header{grid-template-columns:minmax(0,115px) minmax(0,1fr) minmax(0,190px);grid-template-areas:"brand title tools";gap:clamp(10px,2vw,24px);padding:16px 18px}
+header .header-title,body.reading-text header .header-title{text-align:left}
+header .header-title h1,body.reading-text header .header-title h1{font-size:clamp(27px,4.2vw,43px)}
+header .header-title p,body.reading-text header .header-title p{font-size:clamp(14px,1.9vw,19px)}
+header .header-tools,body.reading-text header .header-tools{justify-content:center;align-items:stretch}
+header .header-tools .btn,body.reading-text header .header-tools .btn{font-size:clamp(12px,1.65vw,16px);min-height:44px}
+}
 /* Encadré de confort de lecture, repérable sans concurrencer le contenu. */
 @media screen{
 .reading-tools{width:fit-content;max-width:100%;margin:12px auto 10px;padding:10px 14px;justify-content:center;gap:7px 10px;background:#fff3dc;border:2px solid #d5a14b;border-radius:14px;box-shadow:0 2px 6px #b17a2014}
