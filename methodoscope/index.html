@@ -359,4 +359,34 @@ function assemblePdf(pages){const chunks=[],offsets=[0],enc=new TextEncoder();le
 let pdfUrl=null;
 $('pdfBtn').onclick=async()=>{const version=sessionVersion,ids=completedIndices(),btn=$('pdfBtn'),status=$('pdfStatus');if(!ids.length){status.textContent='Réalise au moins un surlignage ou vérifie un exercice avant de créer ton PDF.';return;}btn.disabled=true;status.textContent='Création du PDF…';$('pdfLinks').hidden=true;try{const pages=[];for(let i=0;i<ids.length;i++)pages.push(await pdfPage(ids[i],i,ids.length));if(version!==sessionVersion)return;const blob=assemblePdf(pages);if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.createObjectURL(blob);const filename='Methodoscope_'+new Date().toISOString().slice(0,10)+'.pdf';const link=$('pdfDownload');link.href=pdfUrl;link.download=filename;$('pdfOpen').href=pdfUrl;$('pdfLinks').hidden=false;status.textContent=`PDF prêt : ${pages.length} page(s), ${Math.round(blob.size/1024)} Ko. Télécharge-le ou ouvre-le.`;link.click();}catch(e){if(version!==sessionVersion)return;status.textContent='PDF non créé : '+e.message+'. Tu peux encore utiliser l’impression classique.';}finally{btn.disabled=false;}};
 
+</script><script id="mw-audience-opening">
+/* Audience Michawaro : une ouverture agrégée, sans cookies ni stockage local. */
+(function () {
+  if (location.origin !== 'https://michawaro.github.io' ||
+      navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true ||
+      navigator.webdriver === true) return;
+  var sent = false;
+  function countOpening() {
+    if (sent || document.visibilityState !== 'visible' || document.prerendering) return;
+    sent = true;
+    document.removeEventListener('visibilitychange', countOpening);
+    document.removeEventListener('prerenderingchange', countOpening);
+    window.removeEventListener('pageshow', countOpening);
+    try {
+      fetch('https://www.michawaro.fr/wp-json/michawaro-audience/v1/opening', {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        cache: 'no-store',
+        keepalive: true,
+        body: new URLSearchParams({app: 'methodoscope'})
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', countOpening);
+  document.addEventListener('prerenderingchange', countOpening);
+  window.addEventListener('pageshow', countOpening);
+  countOpening();
+})();
 </script></body></html>
