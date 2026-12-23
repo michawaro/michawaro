@@ -389,4 +389,34 @@ grip.addEventListener('pointerdown',ev=>{if(dragId!==null||(ev.pointerType==='mo
 grip.addEventListener('keydown',ev=>{let v=size;if(['ArrowRight','ArrowUp'].includes(ev.key))v+=.1;else if(['ArrowLeft','ArrowDown'].includes(ev.key))v-=.1;else if(ev.key==='Home')v=.5;else if(ev.key==='End')v=8;else return;ev.preventDefault();change(v)});
 scale.addEventListener('input',()=>change(+scale.value));ang.addEventListener('input',()=>{theta=+ang.value;paint()});document.querySelectorAll('[data-rsize]').forEach(b=>b.onclick=()=>change(+b.dataset.rsize));paint();
 })();
+</script><script id="mw-audience-opening">
+/* Audience Michawaro : une ouverture agrégée, sans cookies ni stockage local. */
+(function () {
+  if (location.origin !== 'https://michawaro.github.io' ||
+      navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true ||
+      navigator.webdriver === true) return;
+  var sent = false;
+  function countOpening() {
+    if (sent || document.visibilityState !== 'visible' || document.prerendering) return;
+    sent = true;
+    document.removeEventListener('visibilitychange', countOpening);
+    document.removeEventListener('prerenderingchange', countOpening);
+    window.removeEventListener('pageshow', countOpening);
+    try {
+      fetch('https://www.michawaro.fr/wp-json/michawaro-audience/v1/opening', {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        cache: 'no-store',
+        keepalive: true,
+        body: new URLSearchParams({app: 'trigonomio'})
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', countOpening);
+  document.addEventListener('prerenderingchange', countOpening);
+  window.addEventListener('pageshow', countOpening);
+  countOpening();
+})();
 </script></body></html>
