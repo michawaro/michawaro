@@ -1043,7 +1043,7 @@ function verifyBilan(){const i=state.index,l=LESSONS[i],s=state.steps[i];if(!s.t
 }
 function setCorrectManip(i){const s=state.steps[i],m=s.manip;switch(LESSONS[i].type){case'cell':m.stain=true;break;case'condense':m.value=100;m.high=true;m.low=true;fillDivisionCorrection();break;case'helix':m.stage=2;break;case'plasmid':m.stage=3;delete m.error;break;case'transfer':m.material='plasmide';m.selected='plasmide';break;case'experiment':m.prediction??='recombinant';m.ran=true;break;case'schema':ensureOriginalSchema(m,false);m.labels=SCHEMA_LABELS.map(c=>c.id);m.selectedLabel=null;break;}s.answer=LESSONS[i].answer;}
 function revealCorrection(){const i=state.index,s=state.steps[i];for(const b of LESSONS[i].blanks){const f=field(i,b[0]);if(!f.solved){f.v=b[1];f.solved=true;f.revealed=true;f.points=0;}}s.task=true;s.feedback=null;s.bilanFeedback=null;setCorrectManip(i);save();render();openDrawer('correction');}
-const LOGITHEQUE_URL='https://www.michawaro.fr/logiciels-scientifiques-enseignants/';
+const LOGITHEQUE_URL='https://www.michawaro.fr/logiciels-scientifiques-enseignants/genetiscope/';
 const EMMA_MESSAGES=[
  '<b>Oh merci !</b> Tu as découvert comment des bactéries peuvent fabriquer l’insuline dont j’ai besoin.',
  'Le <b>gène humain de l’insuline</b> leur apporte l’information de fabrication. L’insuline produite est ensuite <b>purifiée et contrôlée</b> pour préparer un traitement comme le mien.',
